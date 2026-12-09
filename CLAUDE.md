@@ -129,6 +129,12 @@ src/
       Taskbar.tsx           ← Mac frosted glass bottom bar
       WinTaskbar.tsx        ← Win95 gray taskbar
       DesktopIcon.tsx       ← shared icon component (variant prop: mac | win)
+      BootSequence.tsx      ← Mac startup screen, rendered by Desktop.tsx
+      WinBootSequence.tsx   ← Win95 startup screen, rendered by Desktop.tsx
+      HireMeOverlay.tsx     ← "hire me" overlay, opened from MenuBar.tsx
+    interactions/
+      AreYouLostDialog.tsx  ← Help menu dialog, opened from MenuBar.tsx
+      Clippy.tsx            ← Help menu assistant, opened from MenuBar.tsx
     modals/
       ModalWindow.tsx       ← base modal (variant prop: mac | win)
       AboutModal.tsx
@@ -136,6 +142,7 @@ src/
       ResumeModal.tsx
       ContactModal.tsx
       ProjectsModal.tsx
+      MinesweeperModal.tsx  ← Minesweeper game (variant prop: mac | win)
   hooks/
     useClock.ts             ← live clock, returns formatted time string
     useModal.ts             ← open/close state, one modal at a time in MVP

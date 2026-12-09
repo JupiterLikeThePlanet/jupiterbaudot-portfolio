@@ -1,5 +1,18 @@
 {
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"hookSpecificOutput\": {\"hookEventName\": \"UserPromptSubmit\", \"additionalContext\": \"Reminder: before any recommendation, decision, deletion or factual claim, invoke the absolutely-certain skill (Skill tool) and cite evidence beside each claim.\"}}'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
   }
 }
