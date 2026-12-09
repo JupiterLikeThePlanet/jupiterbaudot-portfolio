@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "anti-duplication": {
+      "commit": "70e92795df74ffb1e85062348866b8923cbc262b",
+      "computedHash": "73fa7c63a559f4e38c3d358f171d6a96d47c4df652c87391a70f42277c1603aa",
+      "skillPath": ".claude/skills/anti-duplication/SKILL.md",
+      "source": "marcusgoll/Spec-Flow",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
