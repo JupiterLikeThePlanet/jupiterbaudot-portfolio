@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 .vercel
 .repo-hygiene/reports/
+.claude/settings.local.json
+._*
+.playwright-mcp/
+/*.png
