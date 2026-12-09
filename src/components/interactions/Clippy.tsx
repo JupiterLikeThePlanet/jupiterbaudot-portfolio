@@ -46,33 +46,33 @@ export function Clippy({ onHire, onDismiss }: Props) {
       <div className={`clippy-figure${mood === 'happy' ? ' clippy--happy' : mood === 'sad' ? ' clippy--sad' : ''}`}>
         <svg viewBox="0 0 60 92" width="60" height="92" aria-hidden="true">
           {/* Outer paperclip loop */}
-          <rect x="8" y="4" width="44" height="66" rx="22" fill="none" stroke="#c8a42e" strokeWidth="6"/>
+          <rect x="8" y="4" width="44" height="66" rx="22" className="clippy-wire" fill="none" strokeWidth="6"/>
           {/* Inner clip loop */}
-          <rect x="21" y="30" width="18" height="58" rx="9" fill="none" stroke="#c8a42e" strokeWidth="5"/>
+          <rect x="21" y="30" width="18" height="58" rx="9" className="clippy-wire" fill="none" strokeWidth="5"/>
 
           {/* Neutral / Happy eyes */}
           {mood !== 'sad' && (
             <>
-              <circle cx="23" cy="22" r={mood === 'happy' ? 5.5 : 4} fill="#333"/>
-              <circle cx="37" cy="22" r={mood === 'happy' ? 5.5 : 4} fill="#333"/>
+              <circle cx="23" cy="22" r={mood === 'happy' ? 5.5 : 4} className="clippy-eye"/>
+              <circle cx="37" cy="22" r={mood === 'happy' ? 5.5 : 4} className="clippy-eye"/>
             </>
           )}
           {/* Happy eyebrows — raised outward */}
           {mood === 'happy' && (
             <>
-              <path d="M16 13 Q22 9 28 13" fill="none" stroke="#333" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M32 13 Q38 9 44 13" fill="none" stroke="#333" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M16 13 Q22 9 28 13" className="clippy-brow" fill="none" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M32 13 Q38 9 44 13" className="clippy-brow" fill="none" strokeWidth="2" strokeLinecap="round"/>
             </>
           )}
 
           {/* Sad eyes — drooped */}
           {mood === 'sad' && (
             <>
-              <ellipse cx="23" cy="24" rx="4" ry="3" fill="#333"/>
-              <ellipse cx="37" cy="24" rx="4" ry="3" fill="#333"/>
+              <ellipse cx="23" cy="24" rx="4" ry="3" className="clippy-eye"/>
+              <ellipse cx="37" cy="24" rx="4" ry="3" className="clippy-eye"/>
               {/* Sad eyebrows — angled down toward centre */}
-              <path d="M16 15 L26 19" stroke="#333" strokeWidth="2" strokeLinecap="round"/>
-              <path d="M34 19 L44 15" stroke="#333" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M16 15 L26 19" className="clippy-brow" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M34 19 L44 15" className="clippy-brow" strokeWidth="2" strokeLinecap="round"/>
             </>
           )}
         </svg>
