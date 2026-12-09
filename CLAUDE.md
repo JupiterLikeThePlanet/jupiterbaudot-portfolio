@@ -226,6 +226,18 @@ src/
 
 ---
 
+## Agent workflow
+
+- One folder per job: `docs/work/<slug>/` holds `brief.md`, `plan.md`, `review.md` and a `screens/` folder.
+- Superpowers saves its spec and plan into the job folder (`docs/work/<slug>/spec.md` and `plan.md`), not `docs/superpowers/`.
+- Before writing any new component, hook or util, use the jlp-anti-duplication skill and list what already exists in `src/`.
+- Cleanup is propose-only. Never delete, move or rename files until Jupiter approves each item.
+- Screenshots and Playwright logs go in `docs/work/<slug>/screens/`, never the repo root.
+- After any UI change, run the design-review agent before calling the work done.
+- Impeccable is the one design direction skill in this repo. Do not stack other design-direction skills on top of it.
+
+---
+
 ## Session startup checklist
 
 1. Read CLAUDE.md (this file)
@@ -242,3 +254,4 @@ src/
 - Do not add npm packages without asking first
 - Do not assume a file exists — verify with `ls` before importing
 - All copy comes from `docs/COPY.md` — do not write copy inline
+- CLAUDE.md is the only agent instruction file (Claude Code and Cursor both read it) — do not create AGENTS.md (see ADR-006)
