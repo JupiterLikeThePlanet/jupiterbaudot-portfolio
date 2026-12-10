@@ -17,11 +17,11 @@ Verified by reading the repo on Dec 9, 2026 (commit 89e17d3, branch main):
 | Part | What it is | Exists today | Gap |
 |---|---|---|---|
 | Rules | Standing instructions | `CLAUDE.md` (single instruction file, ADR-006), "Agent workflow" section | No section names the harness or lists its parts |
-| Skills | Reusable instructions loaded when a task matches | `.claude/skills/impeccable`, the superpowers plugin (enabled in `.claude/settings.json`), jlp-anti-duplication and jlp-repo-hygiene (Jupiter's own skills) | No list of which skills belong to the harness |
-| MCP | Live connections to tools | Playwright plugin (permissions in `.claude/settings.local.json`) | Not documented |
+| Skills | Reusable instructions loaded when a task matches | `.claude/skills/impeccable`, the superpowers plugin (enabled in `.claude/settings.json`), jlp-anti-duplication and jlp-repo-hygiene (Jupiter's modified skills, renaming to `jove-`). Full list with homes: `docs/skills-glossary/README.md` | Most skills live outside the repo (Mac `~/.claude/skills/` or claude.ai sync), so a clone or new machine doesn't get them. Duplicates across homes (Dec 9 check) |
+| MCP | Live connections to tools | Playwright plugin, enabled user-level in `~/.claude/settings.json`; permissions in `.claude/settings.local.json` (gitignored) | Not in the repo, so a clone doesn't get it. Listed in the glossary |
 | Hooks | Scripts that run on events | `UserPromptSubmit` hook in `.claude/settings.json` that reminds every prompt to use absolutely-certain | Reminder only. No check that blocks a reply without evidence |
 | Subagents | Helpers with fresh context | `.claude/agents/design-review.md` (read-only reviewer) | None |
-| Context | Files sessions read | `docs/PROJECT_PLAN.md`, `docs/VISUAL_DIRECTION.md`, `docs/COPY.md`, `docs/ADR/`, `docs/work/<slug>/` job folders | No user-level `~/.claude/CLAUDE.md`, so nothing is shared across repos |
+| Context | Files sessions read | `docs/PROJECT_PLAN.md`, `docs/VISUAL_DIRECTION.md`, `docs/COPY.md`, `docs/ADR/`, `docs/work/<slug>/` job folders | `~/.claude/CLAUDE.md` exists (corrected Dec 9) with personal working-style rules, but not yet the L0 to L12 cross-project rules |
 | Interface | How Jupiter sees and steers the work | Not defined | `[PROPOSED]` Storybook plus slash commands. Jupiter decides |
 | Feedback loop | Every miss becomes a permanent rule | Not built | No hallucination log, fix log or changelog in this repo. No command to log a miss |
 
@@ -58,6 +58,7 @@ Check: log one real miss end to end.
 ## Phase 4: plan the template (plan only)
 1. List each harness file as generic (goes in the template) or site-specific (stays here).
 2. Do not create a new repo. Jupiter decides when.
+3. **Portability goal [Jupiter], Dec 9:** the template also carries Jupiter's personal skills and domain context (everything now on his Mac or in his claude.ai account), so a new machine, for example a company laptop, can install it in one step. Strip client names, teammate names and employer paths first (`~/.claude/CLAUDE.md`, "Client info"). The skill inventory to start from is `docs/skills-glossary/README.md`.
 Check: Jupiter approves the list.
 
 ## Cross-project rules for ~/.claude/CLAUDE.md
