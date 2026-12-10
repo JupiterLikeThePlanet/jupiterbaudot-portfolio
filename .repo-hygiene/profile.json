@@ -1,0 +1,16 @@
+{
+  "name": "jupiterbaudot-portfolio",
+  "description": "Repo hygiene profile for the jupiterbaudot.dev portfolio (Vite + React + TypeScript + Tailwind). Started from jlp-repo-hygiene's profiles/repo-profile.example.json.",
+
+  "categories": [2, 4, 5, 9, 10, 15, 16],
+  "include_seven_layer_leak_check": false,
+  "include_commit_plan": true,
+  "critic_gate_threshold": "optional",
+  "remediate_routing": false,
+  "confidence_threshold": "medium",
+
+  "report_dir": ".repo-hygiene/reports/",
+  "extra_junk_patterns": [".playwright-mcp/"],
+  "allowed_root_files": [],
+  "agent_instruction_files": ["CLAUDE.md"]
+}

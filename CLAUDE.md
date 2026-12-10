@@ -129,6 +129,12 @@ src/
       Taskbar.tsx           ← Mac frosted glass bottom bar
       WinTaskbar.tsx        ← Win95 gray taskbar
       DesktopIcon.tsx       ← shared icon component (variant prop: mac | win)
+      BootSequence.tsx      ← Mac startup screen, rendered by Desktop.tsx
+      WinBootSequence.tsx   ← Win95 startup screen, rendered by Desktop.tsx
+      HireMeOverlay.tsx     ← "hire me" overlay, opened from MenuBar.tsx
+    interactions/
+      AreYouLostDialog.tsx  ← Help menu dialog, opened from MenuBar.tsx
+      Clippy.tsx            ← Help menu assistant, opened from MenuBar.tsx
     modals/
       ModalWindow.tsx       ← base modal (variant prop: mac | win)
       AboutModal.tsx
@@ -136,6 +142,7 @@ src/
       ResumeModal.tsx
       ContactModal.tsx
       ProjectsModal.tsx
+      MinesweeperModal.tsx  ← Minesweeper game (variant prop: mac | win)
   hooks/
     useClock.ts             ← live clock, returns formatted time string
     useModal.ts             ← open/close state, one modal at a time in MVP
@@ -219,6 +226,18 @@ src/
 
 ---
 
+## Agent workflow
+
+- One folder per job: `docs/work/<slug>/` holds `brief.md`, `plan.md`, `review.md` and a `screens/` folder.
+- Superpowers saves its spec and plan into the job folder (`docs/work/<slug>/spec.md` and `plan.md`), not `docs/superpowers/`.
+- Before writing any new component, hook or util, use the jlp-anti-duplication skill and list what already exists in `src/`.
+- Cleanup is propose-only. Never delete, move or rename files until Jupiter approves each item.
+- Screenshots and Playwright logs go in `docs/work/<slug>/screens/`, never the repo root.
+- After any UI change, run the design-review agent before calling the work done.
+- Impeccable is the one design direction skill in this repo. Do not stack other design-direction skills on top of it.
+
+---
+
 ## Session startup checklist
 
 1. Read CLAUDE.md (this file)
@@ -235,3 +254,4 @@ src/
 - Do not add npm packages without asking first
 - Do not assume a file exists — verify with `ls` before importing
 - All copy comes from `docs/COPY.md` — do not write copy inline
+- CLAUDE.md is the only agent instruction file (Claude Code and Cursor both read it) — do not create AGENTS.md (see ADR-006)

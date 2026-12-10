@@ -6,9 +6,9 @@ const COLS = 9;
 const MINE_COUNT = 10;
 
 const NUM_COLORS: Record<number, string> = {
-  1: '#0000FF', 2: '#008000', 3: '#FF0000',
-  4: '#000080', 5: '#800000', 6: '#008080',
-  7: '#000000', 8: '#808080',
+  1: 'var(--ms-num-1)', 2: 'var(--ms-num-2)', 3: 'var(--ms-num-3)',
+  4: 'var(--ms-num-4)', 5: 'var(--ms-num-5)', 6: 'var(--ms-num-6)',
+  7: 'var(--ms-num-7)', 8: 'var(--ms-num-8)',
 };
 
 type Cell = { mine: boolean; revealed: boolean; flagged: boolean; adjacent: number };

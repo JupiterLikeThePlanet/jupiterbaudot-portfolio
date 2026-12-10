@@ -1797,3 +1797,15 @@ button.menubar__nav-item:hover {
 .clippy--sad {
   animation: clippy-droop 0.4s ease-out forwards;
 }
+
+.clippy-wire {
+  stroke: var(--clippy-wire);
+}
+
+.clippy-eye {
+  fill: var(--clippy-face);
+}
+
+.clippy-brow {
+  stroke: var(--clippy-face);
+}

@@ -42,6 +42,20 @@
   --win-border-hi: #ffffff;
   --win-border-sh: #404040;
 
+  /* Minesweeper number colors — classic Win95 values, fixed RGB */
+  --ms-num-1: #0000ff;
+  --ms-num-2: #008000;
+  --ms-num-3: #ff0000;
+  --ms-num-4: #000080;
+  --ms-num-5: #800000;
+  --ms-num-6: #008080;
+  --ms-num-7: #000000;
+  --ms-num-8: #808080;
+
+  /* Clippy — paperclip wire and face, fixed RGB */
+  --clippy-wire: #c8a42e;
+  --clippy-face: #333333;
+
   /* ── Typography ─────────────────────────────────────── */
   --font-sans: system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', monospace;

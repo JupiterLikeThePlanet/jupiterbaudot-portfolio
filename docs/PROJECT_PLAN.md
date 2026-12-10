@@ -1,64 +1,46 @@
 # PROJECT_PLAN.md — jupiterbaudot.dev
 
-## Current phase: WEEKEND MVP
+## Current phase: MVP shipped — V2 next
+
+Live at jupiterbaudot.dev (redirects to www.jupiterbaudot.dev), deployed on Vercel.
 
 ---
 
-## Weekend MVP — ship by Sunday
+## Shipped
 
-Goal: live at jupiterbaudot.dev. A recruiter can click it, it loads fast, it looks intentional.
+### MVP
+- Vite + React + TypeScript scaffold, Tailwind v4, `tokens.css` with full palette (OKLCH + hex fallbacks for Safari < 15.4)
+- `Desktop.tsx` switches between `MacDesktop` (≥1024px) and `WinDesktop` (<768px)
+- Menu bar, Mac taskbar, Win95 taskbar
+- `DesktopIcon` and `ModalWindow` (mac + win variants)
+- `useClock`, `useModal` (one modal at a time, Escape to close)
+- About, Skills, Resume, Contact and Projects modals
+- Resume PDF in `/public`, download button wired up
+- Email `mailto:` link (menu bar and Win95 desktop)
+- Accessibility: `role="dialog"`, `aria-modal`, focus trap
+- `prefers-reduced-motion` handling, `backdrop-filter` solid fallback
+- Deployed to Vercel with the custom domain
 
-### Checklist
-- [ ] Vite + React + TypeScript scaffold
-- [ ] Tailwind + tokens.css with full palette
-- [ ] MacDesktop component — wallpaper, menu bar, taskbar
-- [ ] WinDesktop component — teal bg, Win95 taskbar
-- [ ] Desktop.tsx — switches between Mac/Win by breakpoint
-- [ ] DesktopIcon component (mac + win variants)
-- [ ] ModalWindow base component (mac + win variants)
-- [ ] useClock hook
-- [ ] useModal hook (one modal at a time, Escape to close)
-- [ ] AboutModal — real content
-- [ ] SkillsModal — real content
-- [ ] ResumeModal — real content (download link placeholder until PDF exists)
-- [ ] ContactModal — real content with working email link
-- [ ] ProjectsModal — DCG Dental live, Pi Dashboard WIP badge
-- [ ] Accessibility: role=dialog, aria-modal, focus trap, aria-label on icons
-- [ ] prefers-reduced-motion on all animations
-- [ ] OKLCH color fallbacks for Safari < 15.4
-- [ ] backdrop-filter solid fallback for Android Chrome
-- [ ] Deploy to Vercel
-- [ ] Custom domain: jupiterbaudot.dev → Vercel
-
-### Explicitly out of scope for MVP
-- Custom SVG icons (emoji placeholders)
-- Draggable/resizable windows
-- Case study pages
-- Blog / writing
-- OG image
-- Favicon (use default temporarily)
-- Any V2/V3 features
-
-### Definition of done
-Deployed. Loads under 2s on a 4G connection. No console errors.
-Modals open/close correctly. Escape key works. Mobile Win95 grid renders correctly.
+### Beyond the MVP
+- Boot sequences (Mac and Win95)
+- Easter eggs: Minesweeper (mac + win), Clippy, "hire me" overlay, "Are you lost?" dialog, My Computer dialog
+- Projects: DCG Dental CE Platform, Jove Political Data Visualizer, Pi Trading Dashboard
 
 ---
 
-## V2 — ~2 weeks post-MVP
+## V2
 
 ### Design
-- [ ] Custom SVG desktop icons replacing emoji
+- [ ] Custom SVG desktop icons replacing emoji (go in `src/assets/icons/`)
 - [ ] Real wallpaper — illustrated or textured, not CSS gradients
 - [ ] Refined scanline texture
-- [ ] Favicon — pixel art style, matches aesthetic
+- [ ] Favicon — pixel art style, matches aesthetic (`public/favicon.svg` is still the Vite default)
 - [ ] OG image for LinkedIn/social sharing
 
 ### Content
+- [ ] Copy overhaul — About wording and the rest of the modal copy (to be planned)
 - [ ] DCG Dental case study page — problem, solution, stack, outcomes, screenshots
 - [ ] Fox Corporation case study — NDA-safe framing
-- [ ] Resume PDF uploaded to /public, download button wired up
-- [ ] Contact modal: working mailto link
 
 ### Technical
 - [ ] useModal supports multiple open modals with z-index stacking
@@ -67,7 +49,7 @@ Modals open/close correctly. Escape key works. Mobile Win95 grid renders correct
 - [ ] Vercel OG image generation
 
 ### Mobile
-- [ ] Win95 easter eggs polished (My Computer, Recycle Bin interactions)
+- [ ] Win95 easter eggs polished (My Computer exists; Recycle Bin not built yet)
 - [ ] Touch gesture: swipe down to close modal
 
 ---
@@ -80,10 +62,14 @@ Modals open/close correctly. Escape key works. Mobile Win95 grid renders correct
 - [ ] Window focus / z-index stacking on click
 - [ ] Minimize to taskbar — icon appears in taskbar when minimized
 - [ ] Multiple windows open simultaneously
-- [ ] Boot sequence loading animation
 - [ ] Right-click context menu on desktop
 - [ ] Finder-style case study browser
-- [ ] Easter eggs
+
+---
+
+## Open questions
+
+- Pi Trading Dashboard shows a "coming soon" badge (`ProjectsModal.tsx`), which breaks the CLAUDE.md rule "No placeholder/coming soon sections". Decide during the copy overhaul: ship it, reword it, or hide the card.
 
 ---
 
@@ -92,7 +78,9 @@ Modals open/close correctly. Escape key works. Mobile Win95 grid renders correct
 | # | Decision | Status |
 |---|----------|--------|
 | ADR-001 | Vite over Next.js | Accepted |
-| ADR-002 | Mac OS desktop for ≥1024px | Accepted |
-| ADR-003 | Windows 95 for <768px mobile | Accepted |
-| ADR-004 | System fonts only in MVP | Accepted |
-| ADR-005 | One modal open at a time in MVP | Accepted |
+| ADR-002 | Dual OS responsive: Mac OS ≥1024px, Windows 95 <768px | Accepted |
+| ADR-003 | System fonts only in MVP | Accepted |
+| ADR-004 | Cross-platform emoji fallbacks via `platformEmoji()` | Accepted |
+| ADR-006 | CLAUDE.md is the only agent instruction file | Accepted |
+
+ADR-005 was never written as a file. Its decision, one modal open at a time, lives in CLAUDE.md (useModal hook).
