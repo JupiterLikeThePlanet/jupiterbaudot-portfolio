@@ -21,7 +21,7 @@ Two different skills were both named `explainer`: one on Jupiter's Mac (short pl
 | (new) | `jove-human-writing` | Mac **and** claude.ai | Jupiter's own skill (`author: local`, version 1.3.0), uploaded Dec 10. Same text in both places, so it's a duplicate. To do: pick one home |
 | jlp-anti-duplication | `jove-anti-duplication` | claude.ai only | Decided [Jupiter] Dec 9. To do: rename on claude.ai |
 | jlp-repo-hygiene | `jove-repo-hygiene` | claude.ai only | Decided [Jupiter] Dec 9. To do: rename on claude.ai |
-| explainer (claude.ai, builds a page) | not decided, suggested `jove-explainer-page` | claude.ai | To do: ask Jupiter for the name, then rename |
+| explainer (claude.ai, builds a page) | `jove-explainer-page` | claude.ai | Decided [Jupiter] Dec 9. Zip built at `~/Desktop/coding projects/SKILLS/jove-explainer-page.zip`. To do: upload it, then switch off the old `explainer` |
 | jove-political-data-viz | no change | Mac and claude.ai | Already prefixed. Duplicate in both places: pick one home |
 
 **Licenses on the two jlp skills.** jlp-anti-duplication is MIT (original by marcusgoll, Spec-Flow). jlp-repo-hygiene is Apache-2.0 (original by rootnode). Both licenses allow renaming a modified copy, but keep the original author and license lines in the `SKILL.md` header. Apache-2.0 also asks that modified files say they were changed, and the header already says "modified by Jupiter Like the Planet LLC". Keep that line.
@@ -29,7 +29,7 @@ Two different skills were both named `explainer`: one on Jupiter's Mac (short pl
 ## Still open (ask one at a time)
 
 1. **Rename the two jlp skills on claude.ai** to `jove-anti-duplication` and `jove-repo-hygiene`. Check the current claude.ai help docs for how renaming works today (for example, whether the `name:` line in `SKILL.md` must change and the skill be re-uploaded) and say the date you checked. Don't guess the steps.
-2. **The claude.ai `explainer`.** Ask Jupiter for its new name, then rename it.
+2. **The claude.ai `explainer`.** Name decided: `jove-explainer-page`, zip built. Only the upload and switching off the old one are left.
 3. **Old human-writing copies.** The third-party human-writing is installed three times (twice in the claude.ai sync, once inside the `mcpmarket-me` plugin), all identical. Now that `jove-human-writing` exists, ask: keep one copy of the third-party one, or remove all three? Remove nothing without his yes on each.
 4. **Skills with no author line.** Ask, one at a time, whether he wrote it, modified it, or installed it unchanged: absolutely-certain, art-director-dp, jira-frontend-breakdown, job-description-analyzer, resume-ats-optimizer, resume-tailor, senior-engineer-partner, tailor, tech-resume-optimizer, walkthrough-builder. Prefix only the first two kinds.
 5. **Write the final list down** (rule L12). End by giving Jupiter one block of "old name to new name" to paste back into Claude Code.
