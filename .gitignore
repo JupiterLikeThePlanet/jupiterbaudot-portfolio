@@ -28,3 +28,6 @@ dist-ssr
 ._*
 .playwright-mcp/
 /*.png
+
+# Handoffs are working notes between sessions, never committed (DRIFT-001)
+HANDOFF*.md

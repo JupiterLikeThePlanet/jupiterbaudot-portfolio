@@ -235,6 +235,8 @@ src/
 - Screenshots and Playwright logs go in `docs/work/<slug>/screens/`, never the repo root.
 - After any UI change, run the design-review agent before calling the work done.
 - Impeccable is the one design direction skill in this repo. Do not stack other design-direction skills on top of it.
+- Handoff files (`HANDOFF*.md`) are never committed or pushed, and never offered for commit. They are gitignored. Stage files by name, never with `git add -A` or `git add .` (DRIFT-001 in `docs/hallucination-log.md`).
+- Log every miss in `docs/hallucination-log.md` using its format, and add the guardrail in the same change.
 
 ---
 
