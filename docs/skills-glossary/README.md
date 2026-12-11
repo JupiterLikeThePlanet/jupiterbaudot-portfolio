@@ -81,7 +81,7 @@ Note: CLAUDE.md says impeccable is the one design-direction skill here. Don't st
 
 ## Personal helpers (synced)
 
-senior-engineer-partner (opinionated pairing and review), jove-explainer-page (builds a published interactive teaching page; was `explainer`, renamed Dec 9 [Jupiter]), jira-frontend-breakdown (ticket to frontend plan), human-writing (natural-sounding copy; third-party from MCPmarket, keeps its name [Jupiter]), walkthrough-builder (setup guides and handoff prompts), skill-creator (build and test skills), deep-research (multi-source research reports).
+senior-engineer-partner (opinionated pairing and review), jove-explainer-page (builds a published interactive teaching page, made mainly for Claude Desktop; was `explainer`, renamed Dec 9 [Jupiter]. Also on the Mac at `~/.claude/skills/jove-explainer-page/` since Dec 9. Not the same skill as jove-explainer, which is the explainer for this repo [Jupiter, Dec 11]), jira-frontend-breakdown (ticket to frontend plan), human-writing (natural-sounding copy; third-party from MCPmarket, keeps its name [Jupiter]), walkthrough-builder (setup guides and handoff prompts), skill-creator (build and test skills), deep-research (multi-source research reports).
 
 Job search: tailor, resume-tailor, resume-ats-optimizer, tech-resume-optimizer, job-description-analyzer.
 
