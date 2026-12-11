@@ -3,7 +3,7 @@
 
 **Purpose:** Track every time Claude (in Claude Code, Claude.ai or any AI session) produces output that contradicts the spec, invents facts, ignores constraints or drifts from Jupiter's rules.
 
-This file is the feedback loop. Every entry names the guardrail that now prevents it, added in the same change. Format copied from `pi-trading-dashboard/skills/hallucination-log.md`. Name and place of this file are `[PROPOSED]` until Phase 3 of the domain harness job confirms them.
+This file is the feedback loop. Every entry names the guardrail that now prevents it, added in the same change. Format copied from `pi-trading-dashboard/skills/hallucination-log.md`. Name and place of this file confirmed by Jupiter on 2026-12-10 (`docs/work/domain-harness/spec.md`).
 
 ---
 

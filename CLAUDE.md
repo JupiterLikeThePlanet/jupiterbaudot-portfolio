@@ -237,6 +237,8 @@ src/
 - Impeccable is the one design direction skill in this repo. Do not stack other design-direction skills on top of it.
 - Handoff files (`HANDOFF*.md`) are never committed or pushed, and never offered for commit. They are gitignored. Stage files by name, never with `git add -A` or `git add .` (DRIFT-001 in `docs/hallucination-log.md`).
 - Log every miss in `docs/hallucination-log.md` using its format, and add the guardrail in the same change.
+- When a skill, agent or plugin is added, renamed or removed, update `docs/skills-glossary/README.md` in the same change.
+- Small decisions that outlive one job go in `docs/project-context.md` (the decision log): one line each, dated, tagged `[Jupiter]`, written in the same session they are made. Big decisions get an ADR in `docs/ADR/`; job-only decisions stay in the job's `spec.md`.
 
 ---
 
@@ -246,7 +248,9 @@ src/
 2. Read `docs/PROJECT_PLAN.md` — what phase are we in?
 3. Read `docs/VISUAL_DIRECTION.md` — check before any design decision
 4. Run `git status` — know what's in flight
-5. Ask Jupiter before any structural changes not in this file
+5. Read any `docs/work/*/HANDOFF*.md` for active jobs (gitignored, so `git status` won't show them)
+6. Read `docs/project-context.md`, the decision log. Check it before making any call
+7. Ask Jupiter before any structural changes not in this file
 
 ---
 
